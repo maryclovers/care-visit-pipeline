@@ -40,4 +40,4 @@ python -m pytest
 
 `pipeline.py` is the main file. The checks in it are SQL queries, and `schema.sql` has the tables.
 
-Built by Clovers Akitoye with AI-assisted development.
+Built by Clovers Akitoye.
