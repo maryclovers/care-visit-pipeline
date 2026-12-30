@@ -1,0 +1,24 @@
+name: nightly visits
+# every morning at 5.40, before anyone is at their desk. the report is on the run's own page.
+on:
+  schedule:
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_HOST_AUTH_METHOD: trust}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python make_visits.py          # stands in for the file a real company would send overnight
+      - run: python run_week.py
+      - run: cat "reports/$(date -d yesterday +%F).md" >> "$GITHUB_STEP_SUMMARY"
+        if: always()
