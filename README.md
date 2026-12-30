@@ -24,7 +24,7 @@ If the file is late, empty or missing a column, nothing gets loaded, nothing alr
 
 It does not know why a visit was missed. The carer could have been stuck in traffic or could have forgotten to sign in, so it gives the office a list to ring and that is all. The rule for a short visit is less than half the planned time, and I picked that number, so a real company would want to pick its own. And it runs on GitHub's timer, which can start late when GitHub is busy. A company would put it on its own server.
 
-It started running by itself every morning on 30 December 2026. The runs are under the Actions tab.
+It is set to run by itself on GitHub at 5.40 every morning, and I did the first run by hand on 30 December 2026. All the runs are under the Actions tab.
 
 ## Run it
 
