@@ -16,7 +16,7 @@ You can see what the morning person gets in [example/morning_report.md](example/
 
 **Running it twice must not double the visits.** Files get sent again all the time. Each night gets cleared and loaded again inside one transaction, so either the whole night goes in or none of it does. I ran every night twice, 805 visits were loaded and the table has 805.
 
-**The numbers have to add up.** Every row that comes in is either loaded, a repeat or rejected with a reason, and the database itself refuses a night where those three do not add up to what was in the file. I got that habit from pharmacy, where you count what came in against what went out, and a gap means you stop and look.
+**The numbers have to add up.** Every row that comes in is either loaded, a repeat or rejected with a reason, and the database itself refuses a night where those three do not add up to what was in the file. It is the same idea as a pharmacy stock count, where you put what came in against what went out, and a gap means you stop and look.
 
 If the file is late, empty or missing a column, nothing gets loaded, nothing already in there changes, and the report says what happened. If it is just one bad row, that row goes to the side with its reason and everything else carries on.
 
