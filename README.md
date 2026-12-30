@@ -1,4 +1,4 @@
-# Care visit pipeline
+# Missed Care Visit Pipeline
 
 A home care company sends carers out all day, and every night a file lands with who went where and for how long. Somebody has to open it in the morning and work out who got missed, and if nobody does, an old man in Hull did not get his lunch and nobody knows. So I built a pipeline that reads the file overnight, compares it with the rota and leaves a one page report, with the missed visits at the top because those are the people you ring first.
 
